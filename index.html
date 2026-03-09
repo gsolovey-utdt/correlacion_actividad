@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sueño y Rendimiento Académico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="header-section">
+      <h1>Sueño y Rendimiento Académico</h1>
+      <p>
+        Ejemplo didáctico basado en evidencia correlacional sobre sueño y notas en estudiantes universitarios.
+      </p>
+    </header>
+
+    <section class="content-section">
+      <div class="info-box">
+        <p>
+          <strong>¿Qué responde?</strong> Si dormir mejor está asociado con obtener mejores notas.
+        </p>
+        <p>
+          <strong>¿Qué no responde por sí solo?</strong> Si dormir mejor causa mejores notas.
+          Puede haber una variable de confusión (por ejemplo, organización personal) que influya en ambas.
+        </p>
+      </div>
+
+      <p class="intro-text">
+        En este simulador, estudiantes más organizados tienden a dormir mejor y también a rendir mejor.
+        Explorá cómo eso puede inflar la correlación total entre sueño y rendimiento.
+      </p>
+
+      <ol class="step-list">
+        <li>Observá <strong>r total</strong> entre horas de sueño y nota final.</li>
+        <li>Activá <strong>Mostrar organización</strong> para ver grupos (baja, media, alta).</li>
+        <li>Activá <strong>Mostrar ajuste por nivel de organización</strong> para ver la relación dentro de cada grupo.</li>
+        <li>Usá <strong>Generar nueva muestra</strong> para repetir con el mismo diseño.</li>
+      </ol>
+
+      <section class="layout-row">
+        <aside class="controls-panel">
+          <label for="sample-size">Tamaño muestral <em>n</em>:</label>
+          <p>Cantidad de estudiantes simulados.</p>
+          <input type="range" id="sample-size" min="80" max="400" step="20" value="200">
+          <div class="slider-value">Valor actual: <span id="sample-size-value">200</span></div>
+
+          <label for="point-size">Tamaño de puntos:</label>
+          <p>Ajustá el tamaño de los puntos según tu pantalla.</p>
+          <input type="range" id="point-size" min="2" max="8" step="1" value="3">
+          <div class="slider-value">Valor actual: <span id="point-size-value">3</span></div>
+
+          <label for="confound-strength">Fuerza de la variable de confusión:</label>
+          <p>Cuánto influye la organización en sueño y en rendimiento.</p>
+          <select id="confound-strength">
+            <option value="low">Baja</option>
+            <option value="medium" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+
+          <label class="check-row">
+            <input type="checkbox" id="show-groups">
+            Mostrar organización (baja/media/alta)
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="show-level-fits">
+            Mostrar ajuste por nivel de organización
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="show-line" checked>
+            Mostrar ajuste general
+          </label>
+
+          <button id="regen-btn" type="button">Generar nueva muestra</button>
+        </aside>
+
+        <section class="chart-panel">
+          <div class="chart-title">Dispersión: Sueño vs Nota Final</div>
+          <div class="chart-subtitle" id="chart-subtitle">Vista general</div>
+          <div class="canvas-wrap">
+            <canvas id="scatter-chart"></canvas>
+          </div>
+          <div class="metrics">
+            <p id="metric-total">r total (sueño, nota): --</p>
+            <p id="metric-within">r promedio dentro de nivel: --</p>
+            <p id="metric-groups">r por grupo (baja/media/alta): -- / -- / --</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="notes-section">
+        <strong>Nota:</strong> esta app ilustra una situación correlacional. Aunque haya asociación, no alcanza para afirmar causalidad.
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
